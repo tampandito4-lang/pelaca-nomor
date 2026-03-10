@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pelacak Nomor HP</title>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+background:#f2f2f2;
+margin-top:100px;
+}
+
+.box{
+background:white;
+width:320px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+padding:10px;
+width:90%;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+background:#007bff;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Pelacak Nomor HP</h2>
+
+<input id="nomor" placeholder="Masukkan nomor">
+
+<br>
+
+<button onclick="cek()">Cek</button>
+
+<p id="hasil"></p>
+
+</div>
+
+<script>
+
+function cek(){
+
+let nomor=document.getElementById("nomor").value;
+
+/* hapus spasi dan tanda - */
+nomor=nomor.replace(/ /g,"").replace(/-/g,"");
+
+/* ubah +62 menjadi 0 */
+if(nomor.startsWith("+62")){
+nomor="0"+nomor.substring(3);
+}
+
+let hasil="Operator tidak diketahui";
+
+/* Telkomsel */
+if(nomor.startsWith("0811")||nomor.startsWith("0812")||nomor.startsWith("0813")||
+nomor.startsWith("0821")||nomor.startsWith("0822")||nomor.startsWith("0852")||
+nomor.startsWith("0853")){
+hasil="Operator: Telkomsel";
+}
+
+/* Indosat */
+else if(nomor.startsWith("0814")||nomor.startsWith("0815")||nomor.startsWith("0816")||
+nomor.startsWith("0855")||nomor.startsWith("0856")||nomor.startsWith("0857")){
+hasil="Operator: Indosat";
+}
+
+/* XL */
+else if(nomor.startsWith("0817")||nomor.startsWith("0818")||nomor.startsWith("0819")||
+nomor.startsWith("0877")||nomor.startsWith("0878")){
+hasil="Operator: XL";
+}
+
+/* Tri */
+else if(nomor.startsWith("0895")||nomor.startsWith("0896")||
+nomor.startsWith("0897")||nomor.startsWith("0898")||nomor.startsWith("0899")){
+hasil="Operator: Tri";
+}
+
+/* Smartfren */
+else if(nomor.startsWith("0881")||nomor.startsWith("0882")||
+nomor.startsWith("0883")||nomor.startsWith("0884")||nomor.startsWith("0885")){
+hasil="Operator: Smartfren";
+}
+
+document.getElementById("hasil").innerHTML=hasil;
+
+}
+
+</script>
+
+</body>
+</html>
